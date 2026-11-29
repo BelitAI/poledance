@@ -1,15 +1,14 @@
 # Memoria del proyecto Pole Dance
 
-> Documento de trabajo. Se irá completando durante el desarrollo.
+## 1. Descripción y objetivos de la API
 
-## 1. Descripción de la API
+Pole Dance es una API de backend que responde a la necesidad de disponer
+de un catálogo común de figuras de pole dance y de una forma de registrar
+el progreso personal. Cada usuaria puede consultar las figuras e indicar
+cuáles está practicando y cuáles ha conseguido.
 
-Pole Dance es una API de backend que permite consultar un catálogo común
-de figuras de pole dance y registrar el progreso personal de cada usuaria.
-
-La aplicación organiza la información en tres entidades: usuarias, figuras
-y progresos. Cada usuaria puede indicar si está practicando una figura o
-si ya la ha logrado. Las administradoras pueden gestionar el catálogo.
+La aplicación organiza la información en tres entidades: usuarias,
+figuras y progresos. Las administradoras pueden gestionar el catálogo.
 
 ## 2. Base de datos
 
@@ -53,6 +52,10 @@ La aplicación se configura en `src/app.js`, arranca desde `src/index.js`
 y se conecta a la base de datos mediante `src/config/db.js`.
 La API y MongoDB se ejecutan mediante Docker Compose. 
 MongoDB Compass permite consultar los datos de forma visual.
+
+La documentación interactiva de la API está disponible mediante Swagger
+en la ruta `/docs`. Permite consultar las rutas y probar peticiones,
+incluidas las protegidas mediante token.
 
 ## 4. Seguridad
 
@@ -105,6 +108,8 @@ El proyecto utiliza Jest para las pruebas unitarias. Se ejecutan con
 `npm test` y no necesitan una conexión a MongoDB; cuando es necesario,
 se utilizan modelos y funciones simuladas.
 
+En la última ejecución se superaron 29 pruebas, organizadas en 8 grupos.
+
 Entre los casos comprobados están las validaciones de los modelos, el
 registro y el inicio de sesión, el middleware de autorización, la
 gestión de errores y algunas operaciones de los servicios.
@@ -122,6 +127,9 @@ de figura no permitido.
 Además, se hicieron pruebas manuales con Postman para comprobar las
 peticiones y respuestas de la API, y se utilizó MongoDB Compass para
 observar los datos guardados.
+
+También se probó Swagger manualmente: se comprobó el inicio de sesión y
+la consulta de progresos mediante un token.
 
 ## 7. Retos y soluciones
 
